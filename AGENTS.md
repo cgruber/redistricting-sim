@@ -103,27 +103,31 @@ lightweightly during execution, and open one PR running the full review cycle at
 | `DESIGN-NNN` | Game design, UX, and ergonomics research |
 | `GAME-NNN` | Game implementation work (rendering, simulation, content, game loop) |
 
-Check **both** the Open and Resolved sections of `TICKETS.md` to find the highest existing number in a category before creating a new ticket. Ticket files are deleted when resolved, but their IDs remain in the index permanently — checking only the filesystem will miss them and cause collisions.
+Find, create, and resolve tickets with `tickets.main.kts` (on PATH) rather than reading or hand-editing `TICKETS.md`:
+
+```bash
+tickets.main.kts list --status open          # or: show <ID> | search <regex> | areas
+tickets.main.kts create --prefix GAME --title "..." --area game --body-file <file> --summary "..."
+tickets.main.kts resolve <ID> --expect-version <token from show>
+tickets.main.kts duplicates                  # integrity check: duplicate IDs, unparsed rows, orphan files
+```
+
+`create` allocates the next ID from the index rows and on-disk files and writes the ticket into the working copy only, so it rides in the same branch and PR as the work. It cannot see an ID claimed on another unmerged branch: file first and take the ID from its output — never pick a number ahead of filing. If a collision lands anyway, the claim not already on `main` runs `tickets.main.kts renumber <its-filename>`.
+
+`resolve` keeps the ticket file and moves its row to the Resolved section. Older resolved tickets had their files deleted, so some Resolved rows have no file; their IDs are still taken.
 
 ### Ticket File Conventions
 
 - Filename: `<ID>-<kebab-case-description>.md` in `thoughts/shared/tickets/`
 - Frontmatter fields: `id`, `title`, `area`, `status` (open/resolved), `created`
-- Optional frontmatter: `github_issue: N` once a GitHub issue has been created
+- Legacy frontmatter: older tickets may carry `github_issue: N` from the retired issue sync — leave it; don't add it to new tickets
 - Required sections: Summary, Current State (or Resolution if resolved), Goals or acceptance criteria, References (file paths with line numbers)
 
 A ticket is `resolved` only when **all** described work is complete.
 
-### GitHub Issues
+### No GitHub Issues
 
-Create a GitHub issue when **starting work** on a ticket (not before, not at PR-open time):
-
-```bash
-# gh-ticket.main.kts is a Kotlin script run via the external kotlin CLI (not the removed Kotlin service)
-kotlin /opt/geekinasuit/agents/tools/gh-ticket.main.kts -- create <ticket-path>
-```
-
-Reference issues from PRs with `see #N` — never `fixes #N` or `closes #N`.
+The ticket files and `TICKETS.md` are the only ticket store; tickets are not mirrored to GitHub Issues (the old `gh-ticket` sync tool is retired). Reference a ticket from a PR by its ID — `see GAME-NNN` — never `fixes` or `closes`.
 
 ---
 
