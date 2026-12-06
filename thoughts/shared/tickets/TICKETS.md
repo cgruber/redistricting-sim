@@ -2,17 +2,13 @@
 
 Canonical summary of all open and resolved work items. Individual ticket files in this directory contain full detail. This file is the index — do not duplicate ticket content here, and do not maintain ticket inventories elsewhere (AGENTS.md, research docs, etc. should reference this file instead).
 
-### How This Works with GitHub Issues
+### Managing Tickets
 
-Ticket files are the source of truth. GitHub Issues are created when starting work on a ticket (not before, not at PR-open time):
+Ticket files and this index are the only ticket store — tickets are not mirrored to GitHub Issues (the old `gh-ticket` sync tool is retired). Use `tickets.main.kts` (on PATH) to list, show, search, create, and resolve tickets; `create` and `resolve` keep this index in step with the files. `resolve` keeps the ticket file; older resolved tickets had their files deleted, so some Resolved rows have no file.
 
-```bash
-kotlin /opt/geekinasuit/agents/tools/gh-ticket.main.kts -- create <ticket-path>
-```
+Reference tickets from PRs by ID — `see GAME-NNN` — never `fixes` or `closes`.
 
-Reference issues from PRs with `see #N` — never `fixes #N` or `closes #N`. Issues are always closed manually once the full Definition of Done is met.
-
-A GitHub Action (see `CI-001-github-action-ticket-close-sync.md`) will act as a safety net for cases where the PR didn't include the ticket update. That action is permitted to commit directly to `main` for bookkeeping-only changes — a narrow, explicit exception that applies to the GitHub Actions bot only. Agents must go through a branch and PR even for ticket bookkeeping.
+Ticket bookkeeping goes through a branch and PR like any other change.
 
 ---
 

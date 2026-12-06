@@ -67,18 +67,22 @@ ID categories (sequential within each):
   DIST = distribution, deployment, platform research
   DESIGN = game design, UX, ergonomics research
   GAME = game implementation (rendering, simulation, content, game loop)
-check TICKETS.md Open+Resolved sections for highest existing ID in category before creating new ticket; files deleted on resolve but IDs stay in index permanently — filesystem check alone causes collisions
+use tickets.main.kts(on PATH) — don't read|hand-edit TICKETS.md:
+  list [--status open] | show ID | search RE | areas
+  create --prefix P --title T --area A… --body-file F --summary S → allocates ID(local index rows+files only) + writes file+row, WORKING COPY only(rides in work's branch+PR)
+  resolve ID --expect-version <token from show> → status:resolved + row→Resolved; KEEPS file
+  duplicates → integrity(dup IDs, unparsed rows, orphan files)
+  allocation can't see IDs on other unmerged branches: file FIRST, take ID from output, never pre-pick a number; collision → claim NOT on main runs renumber <its-filename>
+  older resolved tickets had files deleted → some Resolved rows have no file; IDs still taken
 
 ticket file conventions:
   filename: <ID>-<kebab>.md in $ts/tickets/
-  frontmatter: id title area status(open|resolved) created; optional: github_issue:N
+  frontmatter: id title area status(open|resolved) created; legacy github_issue:N on older tickets(leave it, don't add)
   required sections: Summary, Current State|Resolution, Goals|acceptance criteria, References
   resolved ONLY when ALL work complete
 
-GitHub Issues:
-  create when starting work on ticket(not before, not at PR-open)
-    kotlin $opt/tools/gh-ticket.main.kts -- create <ticket-path>
-  PR ref: "see #N" — NEVER fixes|closes; close manually at full DoD
+no GitHub Issues: ticket files+TICKETS.md = only store; gh-ticket sync retired
+  PR ref: "see GAME-NNN" by ID — NEVER fixes|closes
 
 §PROCESS [MANDATORY READ — especially after context compaction]
 sprint-based + TDD-informed workflow; two docs govern planning+execution:
