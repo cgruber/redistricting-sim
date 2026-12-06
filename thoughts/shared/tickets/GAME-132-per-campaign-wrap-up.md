@@ -34,19 +34,24 @@ answers" and DESIGN-014.
 
 ## Goals / Acceptance Criteria
 
-- [ ] Wrap-up text is per-campaign (e.g. a `wrapUp` field on `Campaign`, or equivalent).
-- [ ] Tutorial completion shows tutorial-appropriate text that points the player onward (or notes
+- [x] Wrap-up text is per-campaign (e.g. a `wrapUp` field on `Campaign`, or equivalent).
+- [x] Tutorial completion shows tutorial-appropriate text that points the player onward (or notes
   the educational campaign is coming).
 - [ ] Educational wrap-up copy approved by the owner (covers the VRA arc; neutral per DESIGN-014).
 
 The tutorial half does not depend on the educational-copy decision and can land first.
 
+**Progress:** tutorial half done — `Campaign.wrapUp: { text, tagline }` (required), set via
+`textContent` in `goToNextScenario()`; the static `index.html` copy remains only as the fallback for
+the bare `?s=` route. The educational entry carries the original copy verbatim pending the owner
+pass above. Tutorial copy awaits owner eyeball.
+
 ## Test Coverage
 
-- [ ] e2e: finishing the last tutorial (`?campaign=tutorial`, tutorial-006) shows the tutorial
+- [x] e2e: finishing the last tutorial (`?campaign=tutorial`, tutorial-006) shows the tutorial
   wrap-up text, not the educational one.
-- [ ] e2e: finishing the last educational scenario shows the educational wrap-up.
-- [ ] Unit (if wrap-up text lives on `Campaign`): every registered campaign has non-empty wrap-up
+- [x] e2e: finishing the last educational scenario shows the educational wrap-up.
+- [x] Unit (if wrap-up text lives on `Campaign`): every registered campaign has non-empty wrap-up
   text (`campaigns_test`).
 
 ## References
