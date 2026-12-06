@@ -71,6 +71,7 @@ tests should be written alongside or before implementation, not as a backfill. W
 
 | ID | File | Area | Summary |
 |----|------|------|---------|
+| BUILD-012 | [BUILD-012-game-setup-sh-playwright-browser-install-hangs-at-archive-extraction-node-26.md](BUILD-012-game-setup-sh-playwright-browser-install-hangs-at-archive-extraction-node-26.md) | build, testing | setup.sh playwright install hangs extracting the browser zip on reyy (node 26.4, playwright 1.59.1); manual ditto workaround; root cause + durable fix |
 | BUILD-011 | [BUILD-011-gen-assets-migrate-api-key-lookup-off-config-gen-sprites-keys-or-retire-the-local-copy.md](BUILD-011-gen-assets-migrate-api-key-lookup-off-config-gen-sprites-keys-or-retire-the-local-copy.md) | build, tooling | tools/gen-assets.main.kts still auto-searches the retired ~/.config/gen-sprites/keys/{provider}; move to ~/.config/geekinasuit/keys/{vendor} (gemini→google, grok→xai) or retire it for infra's deployed gen-assets |
 | BUILD-003 | [BUILD-003-ts-rules-spawn-strategy-research.md](BUILD-003-ts-rules-spawn-strategy-research.md) | build, typescript | Research optimal spawn_strategy config for aspect_rules_ts on macOS (darwin-sandbox + multi-target packages) |
 | BUILD-004 | [BUILD-004-playwright-bzl-macro.md](BUILD-004-playwright-bzl-macro.md) | build, testing | Playwright sh_test macro: proper Bazel rule for virtual store path resolution, replacing ad-hoc readlink discovery |
