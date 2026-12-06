@@ -20,6 +20,12 @@ export interface Campaign {
 	 * tutorial live while the educational arc is still being authored (GAME-128).
 	 */
 	comingSoon?: boolean;
+	/**
+	 * Copy for the wrap-up screen shown after the campaign's last scenario (GAME-132). Per-campaign
+	 * so finishing the tutorial doesn't claim the player has done the educational arc. `text` is the
+	 * main paragraph; `tagline` the quieter line beneath it. Rendered as plain text.
+	 */
+	wrapUp: { text: string; tagline: string };
 }
 
 export const CAMPAIGN_REGISTRY: Campaign[] = [
@@ -40,6 +46,14 @@ export const CAMPAIGN_REGISTRY: Campaign[] = [
 			"tutorial-005",
 			"tutorial-006",
 		],
+		// Names what the six rungs taught (core loop, legality, reading the vote, multi-party,
+		// independents) and points onward; "up next" stays true whether or not the educational
+		// campaign is still comingSoon.
+		wrapUp: {
+			text: "You've finished the tutorial. You can draw a legal map — contiguous districts with balanced populations — read an election result district by district, and see how third parties and independent candidates change a race.",
+			tagline:
+				"Up next: the Educational Campaign, which puts these tools to work on real gerrymandering techniques.",
+		},
 	},
 	{
 		id: "educational",
@@ -60,6 +74,12 @@ export const CAMPAIGN_REGISTRY: Campaign[] = [
 			"scenario-008",
 			"scenario-009",
 		],
+		// Carried over verbatim from the original single wrap-up (index.html). Pending an owner copy
+		// pass: it predates the VRA arc and its closing claim is contested under DESIGN-014 (GAME-132).
+		wrapUp: {
+			text: "You've completed every scenario. You've drawn maps that packed voters, cracked communities, protected incumbents, satisfied reformers, and proven that no set of rules can make redistricting apolitical.",
+			tagline: "The lines always matter. Now you know why.",
+		},
 	},
 ];
 

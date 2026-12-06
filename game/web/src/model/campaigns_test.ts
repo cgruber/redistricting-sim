@@ -100,15 +100,46 @@ test("tutorial campaign is not comingSoon", () => {
 	assertEqual(getCampaign("tutorial")!.comingSoon, undefined, "tutorial not comingSoon");
 });
 
+// ─── per-campaign wrap-up (GAME-132) ────────────────────────────────────────
+
+test("every shipped campaign has non-empty wrap-up text and tagline", () => {
+	for (const c of CAMPAIGN_REGISTRY) {
+		assertEqual(c.wrapUp.text.trim().length > 0, true, `${c.id} wrapUp.text non-empty`);
+		assertEqual(c.wrapUp.tagline.trim().length > 0, true, `${c.id} wrapUp.tagline non-empty`);
+	}
+});
+
+test("tutorial wrap-up does not claim the educational arc", () => {
+	const text = getCampaign("tutorial")!.wrapUp.text;
+	assertEqual(text.includes("every scenario"), false, "no 'every scenario' claim");
+	assertEqual(text.includes("packed voters"), false, "no packing claim");
+});
+
+test("tutorial and educational wrap-ups differ", () => {
+	assertEqual(
+		getCampaign("tutorial")!.wrapUp.text === getCampaign("educational")!.wrapUp.text,
+		false,
+		"distinct wrap-up text",
+	);
+});
+
 // ─── debugOnly gating (GAME-115) ────────────────────────────────────────────
 // No SHIPPED campaign sets debugOnly since GAME-121 promoted the multi-party + independent demos
 // into the public tutorial. The flag + visibleCampaigns filter are retained (dormant), so the
 // gating is exercised here against a synthetic fixture registry via the injectable `registry` arg.
 
+const NO_WRAP_UP = { text: "", tagline: "" };
 const FIXTURE_REGISTRY: Campaign[] = [
-	{ id: "public-a", title: "A", description: "", scenarioIds: [] },
-	{ id: "gated", title: "G", description: "", scenarioIds: [], debugOnly: true },
-	{ id: "public-b", title: "B", description: "", scenarioIds: [] },
+	{ id: "public-a", title: "A", description: "", scenarioIds: [], wrapUp: NO_WRAP_UP },
+	{
+		id: "gated",
+		title: "G",
+		description: "",
+		scenarioIds: [],
+		debugOnly: true,
+		wrapUp: NO_WRAP_UP,
+	},
+	{ id: "public-b", title: "B", description: "", scenarioIds: [], wrapUp: NO_WRAP_UP },
 ];
 
 test("no shipped campaign is debugOnly", () => {

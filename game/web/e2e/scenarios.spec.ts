@@ -1600,6 +1600,51 @@ test("wrap-up screen: completing last scenario shows wrap-up on Next Scenario", 
 	await expect(page.locator("#scenario-select")).not.toBeVisible();
 });
 
+// ─── GAME-132: per-campaign wrap-up text ────────────────────────────────────
+// Each campaign's last scenario is force-won (debug) and advanced past; the wrap-up must show that
+// campaign's own copy. Before GAME-132 the tutorial showed the educational arc's text.
+
+async function forceWinAndOpen(page: import("@playwright/test").Page, url: string): Promise<void> {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto(url);
+	const skip = page.locator("#btn-intro-skip");
+	await expect(skip).toBeVisible({ timeout: 15_000 });
+	await skip.click();
+	await expect(page.locator("path.hex").first()).toBeVisible({ timeout: 15_000 });
+	await page.locator("#btn-debug-win").click();
+	await expect(page.locator("#result-verdict")).toHaveText("Map Passed!", { timeout: 10_000 });
+}
+
+test("GAME-132: finishing the tutorial shows the tutorial wrap-up, not the educational one", async ({
+	page,
+}) => {
+	// Suppress tutorial-006's guided coach so it can't intercept the editor.
+	await page.addInitScript(() => {
+		localStorage.setItem("tutorial-tutorial-006-complete", "1");
+	});
+	await forceWinAndOpen(page, "/?s=tutorial-006&campaign=tutorial&debug");
+	// tutorial-006 has a teaching epilogue → Continue → debrief → advance (last in list).
+	await page.locator("#btn-continue").click();
+	await page.locator("#btn-debrief-next").click();
+	const wrapUp = page.locator("#wrap-up-screen");
+	await expect(wrapUp).toBeVisible({ timeout: 5_000 });
+	await expect(page.locator("#wrap-up-text")).toContainText("You've finished the tutorial");
+	await expect(wrapUp).not.toContainText("every scenario");
+	await expect(wrapUp).not.toContainText("packed voters");
+	await expect(page.locator("#wrap-up-tagline")).toContainText("Educational Campaign");
+});
+
+test("GAME-132: finishing the educational campaign shows the educational wrap-up", async ({
+	page,
+}) => {
+	await forceWinAndOpen(page, "/?s=scenario-009&campaign=educational&debug");
+	// scenario-009 has no epilogue → the result screen's Next Scenario advances (last in list).
+	await page.locator("#btn-next-scenario").click();
+	await expect(page.locator("#wrap-up-screen")).toBeVisible({ timeout: 5_000 });
+	await expect(page.locator("#wrap-up-text")).toContainText("You've completed every scenario");
+	await expect(page.locator("#wrap-up-tagline")).toContainText("The lines always matter");
+});
+
 // ─── GAME-029: About page ───────────────────────────────────────────────────
 
 test("about page: accessible from main menu and shows educational content", async ({ page }) => {

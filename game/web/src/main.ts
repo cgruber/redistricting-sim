@@ -1886,6 +1886,14 @@ const IS_DEBUG =
 			window.location.assign(dest);
 		} else {
 			resultScreen!.classList.add("hidden");
+			// GAME-132: per-campaign copy. Without a campaign (bare ?s= route) the static
+			// index.html text stays as the fallback.
+			if (activeCampaign) {
+				const wrapUpText = document.getElementById("wrap-up-text");
+				const wrapUpTagline = document.getElementById("wrap-up-tagline");
+				if (wrapUpText) wrapUpText.textContent = activeCampaign.wrapUp.text;
+				if (wrapUpTagline) wrapUpTagline.textContent = activeCampaign.wrapUp.tagline;
+			}
 			document.getElementById("wrap-up-screen")?.classList.remove("hidden");
 			// GAME-105: editor stays inert behind the wrap-up dialog (Play Again reloads).
 			focusEl("wrap-up-heading");
